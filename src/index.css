@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+button { -webkit-tap-highlight-color: transparent; user-select: none; }
+@keyframes bounce-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+.animate-bounce { animation: bounce-dot 1.2s infinite; }
+
+/* Fix recharts black border */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-wrapper svg {
+  border: none !important;
+  outline: none !important;
+}

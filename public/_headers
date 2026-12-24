@@ -1,0 +1,4 @@
+/*
+  Permissions-Policy: microphone=(self)
+  Content-Security-Policy: default-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://domain-anda.example https://domain-anda.example; media-src 'self' blob: https://*.supabase.co; img-src 'self' blob: data: https://*.supabase.co; worker-src blob:
+  X-Content-Type-Options: nosniff

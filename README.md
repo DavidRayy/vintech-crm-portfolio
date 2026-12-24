@@ -19,6 +19,10 @@ A web CRM for managing WhatsApp customer conversations. This is an earlier, unfi
 
 Set these in `.env`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_BACKEND_URL`, `VITE_N8N_BOT_WEBHOOK`, `VITE_N8N_MANUAL_WEBHOOK`, `VITE_N8N_MEDIA_WEBHOOK`, `VITE_WA_INSTANCE`, `VITE_EVOLUTION_API_URL`, `VITE_EVOLUTION_API_KEY`.
 
+## Production
+    npm run build
+    node server.cjs
+
 ## Status and limitations
 - External services (Supabase, Evolution API, n8n, backend) are required and are not provisioned by this repository.
 - Keys and server addresses have been replaced with placeholders.

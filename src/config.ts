@@ -8,4 +8,4 @@ export const EVO_KEY = import.meta.env.VITE_EVOLUTION_API_KEY || '';
 
 export const N8N_MEDIA = import.meta.env.VITE_N8N_MEDIA_WEBHOOK || '';
 
-export const BACKEND_URL = 'https://domain-anda.example';
+export const BACKEND_URL = 'https://your-domain.example';

@@ -124,7 +124,7 @@ export function ChatPanel({ className }: { className?: string }) {
   const fetchOrderProducts = async () => {
     setOrderLoading(true);
     try {
-      const r = await fetch((import.meta.env.VITE_BACKEND_URL||'https://domain-anda.example')+'/api/products');
+      const r = await fetch((import.meta.env.VITE_BACKEND_URL||'https://your-domain.example')+'/api/products');
       const d = await r.json();
       setOrderProducts(Array.isArray(d)?d:(Array.isArray(d.data)?d.data:[]));
     } catch { setOrderProducts([]); }
@@ -146,7 +146,7 @@ export function ChatPanel({ className }: { className?: string }) {
   const submitOrder = async () => {
     setOrderSubmitting(true);
     try {
-      await fetch((import.meta.env.VITE_BACKEND_URL||'https://domain-anda.example')+'/api/orders',{
+      await fetch((import.meta.env.VITE_BACKEND_URL||'https://your-domain.example')+'/api/orders',{
         method:'POST',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
@@ -169,7 +169,7 @@ export function ChatPanel({ className }: { className?: string }) {
     if (!cid) return;
     setContactOrdersLoading(true);
     try {
-      const res = await fetch((import.meta.env.VITE_BACKEND_URL||'https://domain-anda.example')+'/api/orders?contact_id='+cid);
+      const res = await fetch((import.meta.env.VITE_BACKEND_URL||'https://your-domain.example')+'/api/orders?contact_id='+cid);
       const d = await res.json();
       const rawOrders = Array.isArray(d.orders) ? d.orders : [];
       const mergedMap: Record<string, any> = {};
@@ -187,13 +187,13 @@ export function ChatPanel({ className }: { className?: string }) {
     setContactOrdersLoading(false);
   };
   const deleteContactOrder = async (orderId: string) => {
-    await fetch((import.meta.env.VITE_BACKEND_URL||'https://domain-anda.example')+'/api/orders/'+orderId, { method: 'DELETE' });
+    await fetch((import.meta.env.VITE_BACKEND_URL||'https://your-domain.example')+'/api/orders/'+orderId, { method: 'DELETE' });
     if (conversation?.contact_id) fetchContactOrders(conversation.contact_id);
     fetchOrders();
   };
   const doneOrders = async () => {
     if (!conversation?.contact_id) return;
-    await fetch((import.meta.env.VITE_BACKEND_URL||'https://domain-anda.example')+'/api/orders/done', {
+    await fetch((import.meta.env.VITE_BACKEND_URL||'https://your-domain.example')+'/api/orders/done', {
       method: 'PUT',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({contact_id: conversation.contact_id}),
